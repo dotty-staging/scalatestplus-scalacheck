@@ -143,7 +143,7 @@ abstract class UnitCheckerAsserting {
 
             indicateFailure(
               sde => FailureMessages.propertyException(prettifier, UnquotedString(e.getClass.getSimpleName)) + "\n" +
-              "  " + FailureMessages.thrownExceptionsMessage(prettifier, if (e.getMessage == null) "None" else UnquotedString(e.getMessage)) + "\n" +
+              "  " + FailureMessages.thrownExceptionsMessage(prettifier, if (e.nn.getMessage == null) "None" else UnquotedString(e.nn.getMessage)) + "\n" +
               (
                 e match {
                   case sd: StackDepth if sd.failedCodeFileNameAndLineNumberString.isDefined =>
@@ -158,7 +158,7 @@ abstract class UnitCheckerAsserting {
               FailureMessages.propertyException(prettifier, UnquotedString(e.getClass.getName)) + prms.initialSeed.map(s => "\n" + FailureMessages.initSeed(prettifier, longSeed(s.toBase64))).getOrElse(""),
               scalaCheckArgs,
               scalaCheckLabels.toList,
-              Some(e),
+              Some(e.nn),
               pos
             )
         }
