@@ -324,7 +324,7 @@ object CheckerAsserting extends ExpectationCheckerAsserting {
   //
   // Passes 0 as verbosity value to prettyArg function.
   //
-  private[scalacheck] def decorateArgToStringValue(arg: Arg[_], prettifier: Prettifier): String =
+  private[scalacheck] def decorateArgToStringValue(arg: Arg[?], prettifier: Prettifier): String =
     arg.arg match {
       case null         => decorateToStringValue(prettifier, arg.arg)
       case _: Unit      => decorateToStringValue(prettifier, arg.arg)
@@ -334,7 +334,7 @@ object CheckerAsserting extends ExpectationCheckerAsserting {
       case _            => arg.prettyArg(new Pretty.Params(0))
     }
 
-  private[scalacheck] def prettyArgs(args: List[Arg[_]], prettifier: Prettifier) = {
+  private[scalacheck] def prettyArgs(args: List[Arg[?]], prettifier: Prettifier) = {
     val strs = for((a, i) <- args.zipWithIndex) yield (
       "    " +
         (if (a.label == "") "arg" + i else a.label) +
